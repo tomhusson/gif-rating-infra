@@ -1,0 +1,5 @@
+project       = "gifrating"
+environment   = "prod"
+owner         = "tom"
+location      = "polandcentral"
+unique_suffix = "29794"
