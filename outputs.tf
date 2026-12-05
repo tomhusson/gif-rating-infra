@@ -32,3 +32,8 @@ output "function_app_name" {
   description = "Nom de la Function"
   value       = module.compute.function_app_name
 }
+
+output "key_vault_name" {
+  description = "Nom du Key Vault"
+  value       = module.security.key_vault_name
+}
