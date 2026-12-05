@@ -47,10 +47,11 @@ resource "azurerm_linux_web_app" "main" {
   }
 
   app_settings = {
-    WEBSITES_PORT                       = var.container_port
-    WEBSITES_ENABLE_APP_SERVICE_STORAGE = "false"
-    STORAGE_ACCOUNT_NAME                = var.data_storage_account_name
-    GIFS_CONTAINER_NAME                 = var.gifs_container_name
+    WEBSITES_PORT                         = var.container_port
+    WEBSITES_ENABLE_APP_SERVICE_STORAGE   = "false"
+    STORAGE_ACCOUNT_NAME                  = var.data_storage_account_name
+    GIFS_CONTAINER_NAME                   = var.gifs_container_name
+    APPLICATIONINSIGHTS_CONNECTION_STRING = var.app_insights_connection_string
   }
 
   lifecycle {
