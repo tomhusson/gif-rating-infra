@@ -16,7 +16,7 @@ module "network" {
   source = "./modules/network"
 
   name_prefix         = "${var.project}-${var.environment}"
-  location            = var.location
+  location            = var.compute_location
   resource_group_name = azurerm_resource_group.main.name
   tags                = local.tags
 }
@@ -29,4 +29,17 @@ module "storage" {
   location            = var.location
   resource_group_name = azurerm_resource_group.main.name
   tags                = local.tags
+}
+
+module "compute" {
+  source = "./modules/compute"
+
+  name_prefix               = "${var.project}-${var.environment}"
+  unique_suffix             = var.unique_suffix
+  location                  = var.compute_location
+  resource_group_name       = azurerm_resource_group.main.name
+  tags                      = local.tags
+  app_subnet_id             = module.network.app_subnet_id
+  data_storage_account_name = module.storage.storage_account_name
+  gifs_container_name       = module.storage.gifs_container_name
 }

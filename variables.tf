@@ -22,3 +22,8 @@ variable "unique_suffix" {
   description = "Suffixe numérique pour les noms globalement uniques (stockage, registre, Key Vault)"
   type        = string
 }
+
+variable "compute_location" {
+  description = "Région du calcul (App Service et Function), distincte de la région principale à cause des quotas Azure for Students"
+  type        = string
+}
