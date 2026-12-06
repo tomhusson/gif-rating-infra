@@ -36,9 +36,10 @@ resource "azurerm_linux_web_app" "main" {
   }
 
   site_config {
-    always_on           = true
-    ftps_state          = "Disabled"
-    minimum_tls_version = "1.2"
+    always_on                               = true
+    container_registry_use_managed_identity = true
+    ftps_state                              = "Disabled"
+    minimum_tls_version                     = "1.2"
 
     application_stack {
       docker_image_name   = "azuredocs/aci-helloworld:latest"
