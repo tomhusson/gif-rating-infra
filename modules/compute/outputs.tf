@@ -37,3 +37,8 @@ output "function_app_principal_id" {
   description = "Identité managée de la Function"
   value       = azurerm_function_app_flex_consumption.main.identity[0].principal_id
 }
+
+output "web_app_id" {
+  description = "Identifiant du site"
+  value       = azurerm_linux_web_app.main.id
+}

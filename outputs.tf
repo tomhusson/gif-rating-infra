@@ -37,3 +37,8 @@ output "key_vault_name" {
   description = "Nom du Key Vault"
   value       = module.security.key_vault_name
 }
+
+output "dashboard_id" {
+  description = "Tableau de bord de supervision"
+  value       = module.monitoring.dashboard_id
+}

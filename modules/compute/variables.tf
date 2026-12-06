@@ -43,3 +43,10 @@ variable "container_port" {
   type        = string
   default     = "80"
 }
+
+variable "app_insights_connection_string" {
+  description = "Chaîne de connexion Application Insights"
+  type        = string
+  default     = ""
+  sensitive   = true
+}
