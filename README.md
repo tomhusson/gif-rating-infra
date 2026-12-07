@@ -4,7 +4,7 @@ Infrastructure as Code (Terraform) de **MinouMignon**, une galerie communautaire
 
 - Application : https://github.com/tomhusson/gif-rating-app
 - Application déployée : https://app-gifrating-prod-29794.azurewebsites.net
-- Rapport de rendu : [`docs/Rapport_Cloud.pdf`](docs/Rapport_Cloud.pdf)
+- Rapport de rendu : [`docs/Rapport.pdf`](docs/Rapport.pdf)
 
 ## Architecture en bref
 
@@ -53,7 +53,7 @@ Aucun secret n'est stocké dans le dépôt : Terraform s'authentifie avec la ses
 Ces ressources ne sont pas gérées par Terraform : elles hébergent son état.
 
 ```bash
-az group create -n rg-gifrating-tfstate -l <region-autorisee>
+az group create -n rg-gifrating-tfstate -l <polandcentral>
 az storage account create -n sttfstate29794 -g rg-gifrating-tfstate -l <region-autorisee> --sku Standard_LRS
 az storage container create -n tfstate --account-name sttfstate29794 --auth-mode login
 az storage account blob-service-properties update --account-name sttfstate29794 -g rg-gifrating-tfstate --enable-versioning true
@@ -84,8 +84,8 @@ Depuis le dépôt `gif-rating-app` :
 
 ```bash
 az acr build -r acrgifratingprod29794it -t gif-rating:v1 .
-az webapp config container set -g rg-gifrating-prod -n app-gifrating-prod-29794 \
-  --container-image-name acrgifratingprod29794it.azurecr.io/gif-rating:v1
+az webapp config set -g rg-gifrating-prod -n app-gifrating-prod-29794 \
+  --linux-fx-version "DOCKER|acrgifratingprod29794it.azurecr.io/gif-rating:v1"
 az webapp restart -g rg-gifrating-prod -n app-gifrating-prod-29794
 ```
 
